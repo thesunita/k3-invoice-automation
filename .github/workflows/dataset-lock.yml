@@ -1,0 +1,18 @@
+name: Dataset lock
+
+# The exam (test) set must never change once split: rows may be added, not edited or removed.
+on:
+  pull_request:
+
+jobs:
+  split-unchanged:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Split rows unchanged since base branch
+        run: python scripts/check_split.py --against origin/${{ github.base_ref }}
