@@ -37,6 +37,7 @@ cp ../.env.example ../.env      # fill in values; never commit .env
 | `ruff format .` | Format |
 | `mypy` | Type-check (strict) |
 | `pytest` | Run tests |
+| `python -m k3.eval --help` | Scorecard: score predictions against answer keys |
 | `uvicorn k3.api:app --reload` | Run the API at http://localhost:8000 (`/health`) |
 
 CI runs lint, format check, type-check and tests on every pull request.
